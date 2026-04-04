@@ -416,3 +416,9 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Chrome extension build artifacts
+dist/
+*.crx
+*.pem
+*.zip

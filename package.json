@@ -1,0 +1,13 @@
+{
+  "name": "eric-search-context-menu-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension to search selected text on eric.george-lucas.net",
+  "scripts": {
+    "build": "tsc && mkdir -p dist/icons && cp manifest.json dist/manifest.json && cp icons/*.png dist/icons/"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.314",
+    "typescript": "^5.8.3"
+  }
+}
