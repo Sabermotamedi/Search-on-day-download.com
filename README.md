@@ -8,7 +8,7 @@ It adds a custom right-click menu item when you select text on a web page. Click
 
 ## What this project is for
 
-This project is for quickly searching movie titles, names, or any selected text on the target movie website directly from Chrome without copying and pasting into the site manually.
+This project helps you quickly search movie titles, names, or any selected text on the target movie website directly from Chrome, without manually copying and pasting the text.
 
 ## Features
 
@@ -30,7 +30,7 @@ This project is for quickly searching movie titles, names, or any selected text 
 - `src/background.ts`: extension background service worker
 - `manifest.json`: Chrome extension manifest
 - `icons/`: extension icon files
-- `dist/`: generated build output loaded by Chrome
+- `dist/`: generated build output that Chrome loads
 
 ## Install dependencies
 
@@ -58,14 +58,49 @@ Project path:
 
 `/home/saber/Repository/MyProjects/extention/Search-on-day-download.com/dist`
 
+## Easy install files
+
+This repository can also include these packaged files for easier sharing:
+
+- `search-on-movies.crx`: packed Chrome extension
+- `search-on-movies.zip`: zipped extension files
+
+Important:
+
+- Keep `search-on-movies.pem` private
+- Do not commit the `.pem` file to Git because it is the private signing key
+- The most reliable local install method is still `Load unpacked` with the `dist/` folder
+
+If you want to try the packed file:
+
+1. Open `chrome://extensions`
+2. Enable `Developer mode`
+3. Drag `search-on-movies.crx` into the page if your Chrome build allows it
+
+If Chrome blocks `.crx` installation, use `Load unpacked` with `dist/` instead.
+
+## Release files
+
+Generated package files in this repository:
+
+- `search-on-movies.crx`: packed Chrome extension file
+- `search-on-movies.zip`: zip archive of the built extension
+- `search-on-movies.pem`: private signing key used for packing updates
+
+Security note:
+
+- Keep `search-on-movies.pem` private
+- Commit `search-on-movies.crx` and `search-on-movies.zip` only if you want to distribute packaged builds from the repository
+- Never share the `.pem` file publicly
+
 ## What you will see after installation
 
 After the extension is loaded in Chrome:
 
-- the extension appears in `chrome://extensions` with the name `Search on movies`
-- the orange play icon is available as the extension icon
-- when you select text on any page and right-click, Chrome shows the menu item `Search on movies for "..."`
-- clicking that menu item opens a new tab with search results from the target movie site
+- The extension appears in `chrome://extensions` with the name `Search on movies`
+- The orange play icon appears as the extension icon
+- When you select text on any page and right-click, Chrome shows the menu item `Search on movies for "..."`
+- Clicking that menu item opens a new tab with search results from the target movie site
 
 Installed context menu result:
 
@@ -92,5 +127,6 @@ Then reload the extension in `chrome://extensions`.
 ## Notes
 
 - Load `dist/` in Chrome, not the project root
-- `dist/`, `.zip`, `.crx`, and `.pem` are generated files and are ignored by Git
+- `dist/` is generated and ignored by Git
+- `.pem` stays ignored because it is private
 - Chrome controls some parts of the context menu appearance

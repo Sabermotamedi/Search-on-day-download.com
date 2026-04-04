@@ -419,6 +419,4 @@ FodyWeavers.xsd
 
 # Chrome extension build artifacts
 dist/
-*.crx
 *.pem
-*.zip
