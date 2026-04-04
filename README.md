@@ -67,15 +67,9 @@ After the extension is loaded in Chrome:
 - when you select text on any page and right-click, Chrome shows the menu item `Search on movies for "..."`
 - clicking that menu item opens a new tab with search results from the target movie site
 
-Screenshot placeholder for the installed result:
+Installed context menu result:
 
-`docs/context-menu-result.png`
-
-If that screenshot file is added to the repository later, use this Markdown line in the README:
-
-```md
 ![Installed context menu result](docs/context-menu-result.png)
-```
 
 ## How to use it
 
