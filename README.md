@@ -6,6 +6,31 @@ It adds a custom right-click menu item when you select text on a web page. Click
 
 `https://eric.george-lucas.net/search/?s=<selected text>`
 
+## Installation
+
+### Option 1: Load unpacked in Chrome
+
+1. Open Chrome
+2. Go to `chrome://extensions`
+3. Enable `Developer mode`
+4. Click `Load unpacked`
+5. Select this folder:
+
+`/home/saber/Repository/MyProjects/extention/Search-on-day-download.com/dist`
+
+### Option 2: Install from the packaged release
+
+1. Download the latest release assets from GitHub
+2. Try `search-on-movies-v1.0.0.crx` if your Chrome build allows `.crx` installation
+3. If Chrome blocks `.crx` installation, use `Load unpacked` with the `dist/` folder instead
+
+### Build before installing
+
+```bash
+npm install
+npm run build
+```
+
 ## What this project is for
 
 This project helps you quickly search movie titles, names, or any selected text on the target movie website directly from Chrome, without manually copying and pasting the text.
@@ -62,8 +87,8 @@ Project path:
 
 This repository can also include these packaged files for easier sharing:
 
-- `search-on-movies.crx`: packed Chrome extension
-- `search-on-movies.zip`: zipped extension files
+- `search-on-movies-v1.0.0.crx`: packed Chrome extension
+- `search-on-movies-v1.0.0.zip`: zipped extension files
 
 Important:
 
@@ -75,7 +100,7 @@ If you want to try the packed file:
 
 1. Open `chrome://extensions`
 2. Enable `Developer mode`
-3. Drag `search-on-movies.crx` into the page if your Chrome build allows it
+3. Drag `search-on-movies-v1.0.0.crx` into the page if your Chrome build allows it
 
 If Chrome blocks `.crx` installation, use `Load unpacked` with `dist/` instead.
 
@@ -83,14 +108,14 @@ If Chrome blocks `.crx` installation, use `Load unpacked` with `dist/` instead.
 
 Generated package files in this repository:
 
-- `search-on-movies.crx`: packed Chrome extension file
-- `search-on-movies.zip`: zip archive of the built extension
+- `search-on-movies-v1.0.0.crx`: packed Chrome extension file
+- `search-on-movies-v1.0.0.zip`: zip archive of the built extension
 - `search-on-movies.pem`: private signing key used for packing updates
 
 Security note:
 
 - Keep `search-on-movies.pem` private
-- Commit `search-on-movies.crx` and `search-on-movies.zip` only if you want to distribute packaged builds from the repository
+- Commit packaged `.crx` and `.zip` files only if you want to distribute builds from the repository
 - Never share the `.pem` file publicly
 
 ## What you will see after installation
