@@ -1,45 +1,102 @@
-# Search on movies Extension
+# Search on movies
 
-This Chrome extension adds a right-click menu item for selected text:
+`Search on movies` is a Chrome extension built with TypeScript.
 
-`Search on movies for "..."`
-
-When clicked, it opens:
+It adds a custom right-click menu item when you select text on a web page. Clicking that menu item opens a new tab and searches the selected text on:
 
 `https://eric.george-lucas.net/search/?s=<selected text>`
 
-## Tech
+## What this project is for
+
+This project is for quickly searching movie titles, names, or any selected text on the target movie website directly from Chrome without copying and pasting into the site manually.
+
+## Features
+
+- Chrome context menu integration
+- Search selected text on the target movie website
+- TypeScript source code
+- Manifest V3 extension setup
+- Custom transparent orange play icon
+
+## Tech stack
 
 - TypeScript
 - Chrome Extension Manifest V3
 - `chrome.contextMenus`
+- `chrome.tabs`
 
-## Setup
+## Project structure
 
-1. Install dependencies:
+- `src/background.ts`: extension background service worker
+- `manifest.json`: Chrome extension manifest
+- `icons/`: extension icon files
+- `dist/`: generated build output loaded by Chrome
+
+## Install dependencies
 
 ```bash
 npm install
 ```
 
-2. Build the extension:
+## Build the extension
 
 ```bash
 npm run build
 ```
 
-3. Open Chrome and go to `chrome://extensions`
-4. Enable **Developer mode**
-5. Click **Load unpacked**
-6. Select the `dist` folder
+This creates the compiled extension in the `dist/` folder.
 
-## Files
+## Install it in Chrome
 
-- `src/background.ts`: creates the context menu and opens the search page
-- `manifest.json`: extension configuration copied into `dist/`
-- `tsconfig.json`: TypeScript build config
-- `icons/`: generated PNG icons used by Chrome
+1. Open Chrome
+2. Go to `chrome://extensions`
+3. Enable `Developer mode`
+4. Click `Load unpacked`
+5. Select the `dist/` folder from this project
 
-## Note About Icons
+Project path:
 
-Chrome controls how context-menu entries are rendered. The extension now includes movie-themed icons for Chrome UI, but the right-click menu appearance itself is still ultimately controlled by Chrome.
+`/home/saber/Repository/MyProjects/extention/Search-on-day-download.com/dist`
+
+## What you will see after installation
+
+After the extension is loaded in Chrome:
+
+- the extension appears in `chrome://extensions` with the name `Search on movies`
+- the orange play icon is available as the extension icon
+- when you select text on any page and right-click, Chrome shows the menu item `Search on movies for "..."`
+- clicking that menu item opens a new tab with search results from the target movie site
+
+Screenshot placeholder for the installed result:
+
+`docs/context-menu-result.png`
+
+If that screenshot file is added to the repository later, use this Markdown line in the README:
+
+```md
+![Installed context menu result](docs/context-menu-result.png)
+```
+
+## How to use it
+
+1. Open any webpage in Chrome
+2. Select some text
+3. Right-click
+4. Click `Search on movies for "..."`
+5. A new tab opens with the search results on the target site
+
+## Rebuild after changes
+
+Whenever you update the code:
+
+```bash
+npm run build
+```
+
+Then reload the extension in `chrome://extensions`.
+
+## Notes
+
+- Load `dist/` in Chrome, not the project root
+- `dist/`, `.zip`, `.crx`, and `.pem` are generated files and are ignored by Git
+- Chrome controls some parts of the context menu appearance
